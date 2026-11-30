@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+ellipticpp/
+elliptic_bitcoin_dataset/
+archive (14).zip
+*.csv
