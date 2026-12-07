@@ -5,3 +5,7 @@ ellipticpp/
 elliptic_bitcoin_dataset/
 archive (14).zip
 *.csv
+
+EDA_baseline_EllipticPP.ipynb
+test.ipynb
+main_kotor.ipynb
