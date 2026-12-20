@@ -24,9 +24,20 @@ Rata-rata 10 seed pada data uji (time step 35-49).
 | GraphSAGE Undirected | 0,529         | 0,575         | 0,457     | 0,598     |
 | MLP saja             | 0,493         | 0,477         | 0,331     | 0,373     |
 
-- Pada versi 2, kedua GraphSAGE lebih tinggi daripada MLP pada kelima metrik. Pada versi 1, selisih F1 terhadap MLP kecil.
+- Pada versi 2, rata-rata kedua GraphSAGE lebih tinggi daripada MLP pada kelima metrik. Setelah koreksi Bonferroni, selisih F1, PR-AUC, dan MCC signifikan untuk keduanya; Precision hanya untuk Undirected, Recall hanya untuk Directed.
+- Pada versi 1, selisih F1 terhadap MLP tidak signifikan; yang signifikan hanya PR-AUC (keduanya) dan Recall Directed.
 - Kesimpulan tentang manfaat message passing bergantung pada pra-pemrosesan, sehingga kedua versi dilaporkan.
 - Penyebab GraphSAGE lebih diuntungkan oleh konversi satoshi belum diuji (masih dugaan).
+
+### Visualisasi
+
+![Perbandingan F1 dan PR-AUC, versi 1 vs versi 2](hasil_perbandingan/grafik_perbandingan_v1_v2.png)
+
+*Rata-rata ± simpangan baku 10 seed pada time step uji 35-49. Konversi satoshi (v2) menaikkan F1 dan PR-AUC kedua GraphSAGE, sedangkan MLP tidak banyak berubah.*
+
+![F1 illicit per time step uji, versi 1 vs versi 2](hasil_perbandingan/grafik_f1_per_step_v1_v2.png)
+
+*F1 illicit per time step pada data uji. Semua model turun mendekati nol setelah time step 42 (concept drift; penyebabnya tidak dapat dibuktikan dari data ini).*
 
 ## Struktur repositori
 
@@ -38,7 +49,7 @@ Rata-rata 10 seed pada data uji (time step 35-49).
 ├── ellipticpp/                     # data mentah (tidak ikut repo, lihat bagian Data)
 ├── hasil/                          # hasil versi 1 (dibuat otomatis)
 ├── hasil_v2_all_btc/               # hasil versi 2 (dibuat otomatis)
-└── hasil_perbandingan/             # tabel dan grafik perbandingan v1 vs v2 (dibuat otomatis)
+└── hasil_perbandingan/             # perbandingan_v1_v2_bonferroni.csv, uji_antar_model.csv, tabel9_ringkasan_loss.csv, grafik
 ```
 
 ## Data
@@ -87,7 +98,7 @@ uv pip install -r requirements.txt
 - Matplotlib
 - SciPy
 
-**Catatan:** Instalasi PyTorch dapat memerlukan penyesuaian berdasarkan platform dan backend komputasi (CPU/CUDA
+**Catatan:** Instalasi PyTorch dan PyTorch Geometric dapat memerlukan penyesuaian berdasarkan platform dan backend komputasi (CPU/CUDA). Ikuti petunjuk resmi masing-masing pustaka bila `requirements.txt` gagal dipasang.
 
 ## Menjalankan
 
@@ -101,7 +112,7 @@ Buka `main.ipynb`, lalu pilih **Restart**, kemudian **Run All**. Notebook dijala
 4. **Model dan fungsi:** `GNNModel` (GraphSAGE), `MLPOnly`, fungsi pelatihan, pemilihan threshold, dan evaluasi.
 5. **Versi 1:** pra-pemrosesan tanpa konversi satuan, eksperimen Directed, Undirected, dan MLP, ringkasan metrik, F1 per time step, dan kurva pelatihan.
 6. **Versi 2:** langkah yang sama dengan konversi satoshi.
-7. **Perbandingan versi 1 vs versi 2:** tabel dengan uji Welch, diagram batang, dan F1 per time step.
+7. **Perbandingan:** uji Welch antarversi (dikoreksi Bonferroni), uji Welch antar-model per versi, ringkasan loss (Tabel 9), diagram batang, dan F1 per time step.
 
 ## Hasil tersimpan dan reproduksi
 
