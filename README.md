@@ -18,11 +18,11 @@ Proyek ini mendeteksi transaksi Bitcoin ilegal (illicit) pada graf transaksi **E
 
 Rata-rata 10 seed pada data uji (time step 35-49).
 
-| Model | F1 illicit v1 | F1 illicit v2 | PR-AUC v1 | PR-AUC v2 |
-|---|---|---|---|---|
-| GraphSAGE Directed | 0,499 | 0,549 | 0,399 | 0,529 |
-| GraphSAGE Undirected | 0,529 | 0,575 | 0,457 | 0,598 |
-| MLP saja | 0,493 | 0,477 | 0,331 | 0,373 |
+| Model                | F1 illicit v1 | F1 illicit v2 | PR-AUC v1 | PR-AUC v2 |
+| -------------------- | ------------- | ------------- | --------- | --------- |
+| GraphSAGE Directed   | 0,499         | 0,549         | 0,399     | 0,529     |
+| GraphSAGE Undirected | 0,529         | 0,575         | 0,457     | 0,598     |
+| MLP saja             | 0,493         | 0,477         | 0,331     | 0,373     |
 
 - Pada versi 2, kedua GraphSAGE lebih tinggi daripada MLP pada kelima metrik. Pada versi 1, selisih F1 terhadap MLP kecil.
 - Kesimpulan tentang manfaat message passing bergantung pada pra-pemrosesan, sehingga kedua versi dilaporkan.
@@ -49,12 +49,45 @@ Ukuran `txs_features.csv` sekitar 695 MB, sehingga data tidak disertakan di repo
 
 ## Instalasi
 
+Proyek ini diuji menggunakan Python 3.10.
+
+### 1. Membuat virtual environment
+
 ```bash
-uv venv
+uv venv --python 3.10
+```
+
+### 2. Mengaktifkan virtual environment (opsional)
+
+Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Menginstal dependency
+
+```bash
 uv pip install -r requirements.txt
 ```
 
-Proyek diuji dengan Python 3.10. Pustaka utama: PyTorch, PyTorch Geometric, scikit-learn, pandas, numpy, matplotlib, dan scipy (untuk uji pada sel perbandingan).
+### Dependency utama
+
+- PyTorch
+- PyTorch Geometric
+- scikit-learn
+- pandas
+- NumPy
+- Matplotlib
+- SciPy
+
+**Catatan:** Instalasi PyTorch dapat memerlukan penyesuaian berdasarkan platform dan backend komputasi (CPU/CUDA
 
 ## Menjalankan
 
